@@ -1,0 +1,537 @@
+import { Product, Category, Review } from '../types';
+
+export const CATEGORIES: Category[] = [
+  {
+    id: 'all',
+    nameAr: 'جميع المنتجات',
+    nameEn: 'All Products',
+    iconName: 'Sparkles',
+    description: 'استكشف تشكيلتنا الشاملة من الأغذية، المنتجات البلاستيكية، المشروبات، والحلويات',
+    color: 'from-pink-500 to-purple-500'
+  },
+  {
+    id: 'food',
+    nameAr: 'الأغذية والمأكولات 🍜',
+    nameEn: 'Food & Groceries',
+    iconName: 'Utensils',
+    badge: 'جديد 🍲',
+    description: 'معكرونة، نودلز كورية، صلصات ومواد غذائية مستوردة عالية الجودة',
+    color: 'from-amber-500 to-orange-600'
+  },
+  {
+    id: 'plastics',
+    nameAr: 'المنتجات البلاستيكية والاستهلاكية 📦',
+    nameEn: 'Plastics & Consumables',
+    iconName: 'Package',
+    badge: 'مستلزمات المنزل 🍽️',
+    description: 'أطباق، أكواب شفافة، أكياس حفظ الأطعمة ومفرش سفرة استهلاكي',
+    color: 'from-blue-500 to-indigo-600'
+  },
+  {
+    id: 'swedish',
+    nameAr: 'الحلويات السويدية (Bubs)',
+    nameEn: 'Swedish Candy',
+    iconName: 'Candy',
+    badge: 'الأكثر طلباً 🇸🇪',
+    description: 'حلويات بوبس السويدية الشهيرة - قوام جيليه طازج بنكهات مذهلة',
+    color: 'from-amber-400 to-yellow-500'
+  },
+  {
+    id: 'mystery',
+    nameAr: 'صناديق المفاجآت',
+    nameEn: 'Mystery Boxes',
+    iconName: 'Gift',
+    badge: 'توفير 30%',
+    description: 'صناديق هدايا فاخرة تحتوي على تشكيلة منوعة من الأغذية والحلويات المستوردة',
+    color: 'from-purple-600 to-indigo-600'
+  },
+  {
+    id: 'sour',
+    nameAr: 'حلويات حامضة 🔥',
+    nameEn: 'Sour Candies',
+    iconName: 'Zap',
+    badge: 'عشاق التحدي',
+    description: 'تحدي الحموضة الأقوى! نكهات لاذعة لعشاق الإثارة',
+    color: 'from-emerald-400 to-teal-600'
+  },
+  {
+    id: 'imported',
+    nameAr: 'شوكولاتة ومستورد',
+    nameEn: 'Imported Chocolate',
+    iconName: 'Cookie',
+    description: 'شوكولاتة حصرية ومخبوزات نادرة من أمريكا وأوروبا واليابان',
+    color: 'from-amber-700 to-yellow-900'
+  },
+  {
+    id: 'drinks',
+    nameAr: 'مشروبات متنوعة ومستوردة 🥤',
+    nameEn: 'Imported Drinks',
+    iconName: 'CupSoda',
+    description: 'نكهات نادرة من برايم، راموني، عصائر ومشروبات غازية متنوعة',
+    color: 'from-cyan-400 to-blue-600'
+  },
+  {
+    id: 'snacks',
+    nameAr: 'شيبسات ومقرمشات',
+    nameEn: 'Crunchy Snacks',
+    iconName: 'Flame',
+    description: 'تاكيس، شيتوس نكهات حارة ومقرمشات يابانية نادرة',
+    color: 'from-red-500 to-rose-700'
+  }
+];
+
+export const PRODUCTS: Product[] = [
+  // Swedish Candy / Bubs
+  {
+    id: 'swed-1',
+    nameAr: 'حلويات بوبس سويدية - جمجمة التوت والموز (Bubs Raspberry Bananas)',
+    nameEn: 'Bubs Raspberry Banana Skulls',
+    price: 38,
+    originalPrice: 45,
+    category: 'swedish',
+    image: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 218,
+    isBestSeller: true,
+    discountPercent: 15,
+    originCountry: '🇸🇪 السويد',
+    weightGrams: 250,
+    sourLevel: 2,
+    tags: [],
+    descriptionAr: 'جماجم بوبس السويدية الشهيرة بتركيبة نباتية وقوام طري فريد يدمج حلاوة الموز مع حموضة التوت الأحمر العطري.',
+    inStock: true,
+    ingredientsAr: 'سكر، شراب الجلوكوز، نشا الذرة، ماء، منظم حموضة (حمض الستريك)، نكهات طبيعية للتوت والموز.'
+  },
+  {
+    id: 'swed-2',
+    nameAr: 'بوبس سويدي حامض - الفراولة والرمان (Bubs Sour Strawberry Pomegranate)',
+    nameEn: 'Bubs Sour Strawberry & Pomegranate',
+    price: 42,
+    originalPrice: 50,
+    category: 'swedish',
+    image: 'https://images.unsplash.com/photo-1581798459219-318e76aecc7b?auto=format&fit=crop&w=800&q=80',
+    rating: 5.0,
+    reviewsCount: 312,
+    isBestSeller: true,
+    originCountry: '🇸🇪 السويد',
+    weightGrams: 250,
+    sourLevel: 4,
+    tags: [],
+    descriptionAr: 'من ألمع نجمات الحلويات السويدية! نكهة الرمان اللذيذة مع الفراولة المغطاة بسكر حامض منعش يوقظ حواسك.',
+    inStock: true,
+    ingredientsAr: 'شراب الذرة، سكر، حمض المليك، نكهات طبيعية، مركز العنب الأحمر والرمان.'
+  },
+  {
+    id: 'swed-3',
+    nameAr: 'بوبس كول أبردين - توت أزرق وكولا حامضة (Cool Passion Pineapple Bubs)',
+    nameEn: 'Cool Blueberry Cola Bubs',
+    price: 38,
+    category: 'swedish',
+    image: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 94,
+    isNew: true,
+    originCountry: '🇸🇪 السويد',
+    weightGrams: 250,
+    sourLevel: 3,
+    tags: [],
+    descriptionAr: 'مزيج منعش من الكولا الغازية مع التوت الأزرق، يمنحك تجربة الانتعاش الصيفي السويدي مع كل قضمة.',
+    inStock: true
+  },
+  {
+    id: 'swed-4',
+    nameAr: 'قلوب المارشملو الفاخرة السويدية (Swedish Marshmallow Hearts)',
+    nameEn: 'Swedish Pink Marshmallow Hearts',
+    price: 32,
+    category: 'swedish',
+    image: 'https://images.unsplash.com/photo-1532103058491-45398b7788c3?auto=format&fit=crop&w=800&q=80',
+    rating: 4.7,
+    reviewsCount: 76,
+    originCountry: '🇸🇪 السويد',
+    weightGrams: 200,
+    sourLevel: 0,
+    tags: [],
+    descriptionAr: 'قلوب مارشملو وردية طرية جداً تذوب بالثم بحشوة الفراولة الحقيقية.',
+    inStock: true
+  },
+
+  // Mystery Boxes
+  {
+    id: 'box-1',
+    nameAr: 'صندوق كاندي وورلد الأسطوري الجامبو (Jumbo VIP Mystery Box)',
+    nameEn: 'Candy World Jumbo Mystery Box',
+    price: 185,
+    originalPrice: 260,
+    category: 'mystery',
+    image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80',
+    rating: 5.0,
+    reviewsCount: 489,
+    isBestSeller: true,
+    discountPercent: 28,
+    originCountry: '🌎 عالمي',
+    weightGrams: 1500,
+    tags: [],
+    descriptionAr: 'الصندوق الأكثر مبيعاً في السعودية! يحتوي على أكثر من 18 قطعة من أندر الحلويات السويدية، الشوكولاتة الأمريكية، المشروبات اليابانية، وقطع حصرية متغيرة أسبوعياً.',
+    inStock: true
+  },
+  {
+    id: 'box-2',
+    nameAr: 'صندوق تحدي الحلويات الحامضة (Extreme Sour Lovers Box)',
+    nameEn: 'Extreme Sour Candy Challenge Box',
+    price: 129,
+    originalPrice: 165,
+    category: 'mystery',
+    image: 'https://images.unsplash.com/photo-1600189020840-e9918c28203c?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 164,
+    isBestSeller: true,
+    originCountry: '🇺🇸 🇸🇪',
+    weightGrams: 850,
+    sourLevel: 5,
+    tags: [],
+    descriptionAr: 'هل أنت شجاع كفاية؟ تشكيلة تضم توكسيك ويست، ساور باتش، وأشرطة حامضة سويدية تشعل اللسان بالحموضة!',
+    inStock: true
+  },
+  {
+    id: 'box-3',
+    nameAr: 'صندوق كاندي وورلد الياباني الأصلي (Tokyo Kawaii Snack Box)',
+    nameEn: 'Tokyo Japanese Snack Box',
+    price: 145,
+    category: 'mystery',
+    image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 88,
+    isNew: true,
+    originCountry: '🇯🇵 اليابان',
+    weightGrams: 900,
+    tags: [],
+    descriptionAr: 'رحلة إلى طوكيو! يحتوي على سكاكر بوكي نادرة، راموني، كيت كات بالشا الأخضر، ومقرمشات أرز يابانية تقليدية.',
+    inStock: true
+  },
+
+  // Sour Candies
+  {
+    id: 'sour-1',
+    nameAr: 'حلاو توكسيك ويست الحامض الخطر (Toxic Waste Hazard Barrel)',
+    nameEn: 'Toxic Waste Extreme Sour Candy',
+    price: 24,
+    originalPrice: 30,
+    category: 'sour',
+    image: 'https://images.unsplash.com/photo-1575224300306-1b8da36134ec?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 340,
+    isBestSeller: true,
+    originCountry: '🇺🇸 أمريكا',
+    weightGrams: 85,
+    sourLevel: 5,
+    tags: [],
+    descriptionAr: 'البرميل الشهير! يحتوي على 5 نكهات فائقة الحموضة (التفاح الأخضر، الليمون، التوت، الكرز، والبطيخ). صمد لـ 30 ثانية لتكون بطلاً!',
+    inStock: true
+  },
+  {
+    id: 'sour-2',
+    nameAr: 'ساور باتش كيدز بطيخ (Sour Patch Kids Watermelon)',
+    nameEn: 'Sour Patch Kids Watermelon 130g',
+    price: 22,
+    category: 'sour',
+    image: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 195,
+    originCountry: '🇺🇸 أمريكا',
+    weightGrams: 130,
+    sourLevel: 3,
+    tags: [],
+    descriptionAr: 'يبدأ بحموضة قوية ثم يتحول إلى طعم البطيخ السكري اللذيذ.',
+    inStock: true
+  },
+  {
+    id: 'sour-3',
+    nameAr: 'أشرطة إيرهيدز الحامضة إكستريم (Airheads Extreme Sour Belts)',
+    nameEn: 'Airheads Extreme Sour Belts Bluest Raspberry',
+    price: 18,
+    category: 'sour',
+    image: 'https://images.unsplash.com/photo-1532103058491-45398b7788c3?auto=format&fit=crop&w=800&q=80',
+    rating: 4.7,
+    reviewsCount: 142,
+    originCountry: '🇺🇸 أمريكا',
+    weightGrams: 57,
+    sourLevel: 4,
+    tags: [],
+    descriptionAr: 'أشرطة قوس قزح الحامضة بنكهة التوت الأزرق، مغطاة بلورات السكر الحامض.',
+    inStock: true
+  },
+
+  // Chocolate & Imported
+  {
+    id: 'choc-1',
+    nameAr: 'شوكولاتة فيستابلز مستر بيست بالحليب (Feastables MrBeast Milk Chocolate)',
+    nameEn: 'Feastables MrBeast Milk Chocolate Bar',
+    price: 35,
+    originalPrice: 45,
+    category: 'imported',
+    image: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 520,
+    isBestSeller: true,
+    originCountry: '🇺🇸 أمريكا',
+    weightGrams: 60,
+    tags: [],
+    descriptionAr: 'شوكولاتة مستر بيست الشهيرة بتركيبة غنية من الحليب العضوي والكاكاو النقي دون أي مواد حافظة.',
+    inStock: true
+  },
+  {
+    id: 'choc-2',
+    nameAr: 'ريزيز بيج كاب بحشوة الكاراميل والفول السوداني (Reese\'s Big Cup Caramel)',
+    nameEn: 'Reese\'s Peanut Butter Big Cup with Caramel',
+    price: 19,
+    category: 'imported',
+    image: 'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 110,
+    originCountry: '🇺🇸 أمريكا',
+    weightGrams: 77,
+    tags: [],
+    descriptionAr: 'كوب ريزيز الضخم المحشو بزيادة زبدة الفول السوداني وطبقة غنية من الكاراميل المنسكب.',
+    inStock: true
+  },
+  {
+    id: 'choc-3',
+    nameAr: 'بوكي الياباني بالشا الأخضر ماتشا (Pocky Matcha Green Tea)',
+    nameEn: 'Pocky Green Tea Matcha Japan',
+    price: 16,
+    category: 'imported',
+    image: 'https://images.unsplash.com/photo-1581798459219-318e76aecc7b?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 84,
+    originCountry: '🇯🇵 اليابان',
+    weightGrams: 70,
+    tags: [],
+    descriptionAr: 'عصي المخبوزات اليابانية المقرمشة المغطاة بكريمة الشاي الأخضر الماتشا الكيوتية الأصلية.',
+    inStock: true
+  },
+
+  // Drinks
+  {
+    id: 'drink-1',
+    nameAr: 'مشروب برايم آيس بوب الانتعاشي (Prime Hydration Ice Pop)',
+    nameEn: 'Prime Hydration Ice Pop USA Edition',
+    price: 39,
+    originalPrice: 55,
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 410,
+    isBestSeller: true,
+    originCountry: '🇺🇸 أمريكا',
+    tags: [],
+    descriptionAr: 'مشروب برايم بالنسخة الأمريكية الأصلية آيس بوب (توت أزرق، كرز، وليس) الغني بماء جوز الهند والإلكترولايت.',
+    inStock: true
+  },
+  {
+    id: 'drink-2',
+    nameAr: 'مشروب راموني الياباني الأصلي - توت أزرق (Ramune Blue Raspberry)',
+    nameEn: 'Japanese Ramune Soda Blue Raspberry',
+    price: 24,
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 165,
+    originCountry: '🇯🇵 اليابان',
+    tags: [],
+    descriptionAr: 'المشروب الياباني التقليدي بزجاجته الشهيرة ذات الكرة الزجاجية، بنكهة التوت الأزرق المنعشة.',
+    inStock: true
+  },
+  {
+    id: 'drink-3',
+    nameAr: 'دكتور بيبر بالكريمة والفانيليا (Dr Pepper Cream Soda USA)',
+    nameEn: 'Dr Pepper Cream Soda Can',
+    price: 15,
+    category: 'drinks',
+    image: 'https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=800&q=80',
+    rating: 4.7,
+    reviewsCount: 92,
+    originCountry: '🇺🇸 أمريكا',
+    tags: [],
+    descriptionAr: 'دكتور بيبر الشهير ممزوجاً بكريمة الفانيليا الفاخرة لطعم سلس ومميز.',
+    inStock: true
+  },
+
+  // Food & Groceries Category
+  {
+    id: 'food-1',
+    nameAr: 'نودلز ساميانغ الكورية الحارة - بولداك الدجاج (Samyang Buldak Ramen)',
+    nameEn: 'Samyang Buldak Hot Chicken Ramen 5-Pack',
+    price: 34,
+    originalPrice: 40,
+    category: 'food',
+    image: 'https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 290,
+    isBestSeller: true,
+    discountPercent: 15,
+    originCountry: '🇰🇷 كوريا الجنوبية',
+    weightGrams: 700,
+    tags: [],
+    descriptionAr: 'النودلز الكورية الشهيرة بالنكهة الحارة الأصلية القوية. طعم رائع وقوام نودلز ممتازة.',
+    inStock: true
+  },
+  {
+    id: 'food-2',
+    nameAr: 'معكرونة بوبس الإيطالية الفاخرة - سباغيتي (Italian Premium Spaghetti 500g)',
+    nameEn: 'Italian Premium Spaghetti Pasta 500g',
+    price: 14,
+    category: 'food',
+    image: 'https://images.unsplash.com/photo-1551462147-ff29053bfc14?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 88,
+    originCountry: '🇮🇹 إيطاليا',
+    weightGrams: 500,
+    tags: [],
+    descriptionAr: 'معكرونة سباغيتي إيطالية مصنعة من أجود أنواع قمح السيمولينا الصلب لمذاق إيطالي أصيل.',
+    inStock: true
+  },
+  {
+    id: 'food-3',
+    nameAr: 'زبدة اللوتس البلجيكية الأصلية للتغطية (Lotus Biscoff Spread 400g)',
+    nameEn: 'Lotus Biscoff Smooth Spread 400g',
+    price: 26,
+    category: 'food',
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 175,
+    originCountry: '🇧🇪 بلجيكا',
+    weightGrams: 400,
+    tags: [],
+    descriptionAr: 'زبدة بسكويت اللوتس القابلة للدهن، مثالية للحلويات، المخبوزات، أو الإفطار اليومي.',
+    inStock: true
+  },
+
+  // Plastics & Consumables Category
+  {
+    id: 'plastic-1',
+    nameAr: 'طقم أطباق بلاستيكية مقواة شفافة للمناسبات (Plastic Plates 50 Pcs)',
+    nameEn: 'Clear Heavy-Duty Plastic Plates Set 50pcs',
+    price: 28,
+    originalPrice: 35,
+    category: 'plastics',
+    image: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 140,
+    isBestSeller: true,
+    tags: [],
+    descriptionAr: 'أطباق بلاستيكية شفافة سميكة مقواة تناسب العزائم والحفلات بمدينة بيشة بكل أناقة ونظافة.',
+    inStock: true
+  },
+  {
+    id: 'plastic-2',
+    nameAr: 'أكواب بلاستيك شفافة مع أغطية للمشروبات (Clear Plastic Cups with Lids 50 Pcs)',
+    nameEn: 'Clear Plastic Cold Cups with Dome Lids 50pcs',
+    price: 24,
+    category: 'plastics',
+    image: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 110,
+    tags: [],
+    descriptionAr: 'أكواب بلاستيكية مقاس 12 أونص مع أغطية محكمة للمشروبات والعصائر والقهوة.',
+    inStock: true
+  },
+  {
+    id: 'plastic-3',
+    nameAr: 'أكياس حفظ الأطعمة وحفظ الطزاجة بزيبر محكم (Food Zipper Storage Bags 30 Pcs)',
+    nameEn: 'Zipper Food Seal Storage Bags 30pcs',
+    price: 18,
+    category: 'plastics',
+    image: 'https://images.unsplash.com/photo-1585238342024-78d387f4a707?auto=format&fit=crop&w=800&q=80',
+    rating: 4.7,
+    reviewsCount: 95,
+    tags: [],
+    descriptionAr: 'أكياس سميكة مخصصة لحفظ الطعام والفواكه والمخبوزات في الثلاجة لمنع تغير النكهات.',
+    inStock: true
+  },
+  {
+    id: 'plastic-4',
+    nameAr: 'رول مفرش سفرة بلاستيك سميك مطبوع (Thick Plastic Tablecloth Roll)',
+    nameEn: 'Heavy Duty Printed Plastic Tablecloth Roll',
+    price: 22,
+    category: 'plastics',
+    image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80',
+    rating: 4.8,
+    reviewsCount: 130,
+    tags: [],
+    descriptionAr: 'مفرش سفرة استهلاكي سميك وسهل التمزيق بحجم عائلي مناسب للوجبات والمناسبات.',
+    inStock: true
+  },
+
+  // Snacks & Chips
+  {
+    id: 'snack-1',
+    nameAr: 'تاكيس بليوينج بلو هيت الفلفل والليمون (Takis Blue Heat)',
+    nameEn: 'Takis Blue Heat Intense Nacho',
+    price: 28,
+    originalPrice: 35,
+    category: 'snacks',
+    image: 'https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 380,
+    isBestSeller: true,
+    originCountry: '🇺🇸 أمريكا',
+    tags: [],
+    descriptionAr: 'رقائق التورتيلا الملفوفة باللون الأزرق الناري، حرارة هائلة ونكهة حامضة مميزة تجعل أصابعك زرقاء!',
+    inStock: true
+  },
+  {
+    id: 'snack-2',
+    nameAr: 'شيتوس فلامينج هات المقرمش الأمريكي (Cheetos Flamin Hot Crunchy USA)',
+    nameEn: 'Cheetos Flamin Hot Crunchy Big Bag',
+    price: 32,
+    category: 'snacks',
+    image: 'https://images.unsplash.com/photo-1621447504864-d8686e12698c?auto=format&fit=crop&w=800&q=80',
+    rating: 4.9,
+    reviewsCount: 210,
+    originCountry: '🇺🇸 أمريكا',
+    tags: [],
+    descriptionAr: 'النسخة الأمريكية الأصلية بكثافة الجبن والحرارة القوية المقرمشة.',
+    inStock: true
+  }
+];
+
+export const PICK_AND_MIX_CANDIES = [
+  { id: 'pm-1', nameAr: 'جمجمة الموز والتوت 🍌', nameEn: 'Banana Skull', image: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=200&q=80', color: 'bg-yellow-100 text-yellow-800' },
+  { id: 'pm-2', nameAr: 'قلوب الرمان الحامضة 🍓', nameEn: 'Sour Pomegranate', image: 'https://images.unsplash.com/photo-1581798459219-318e76aecc7b?auto=format&fit=crop&w=200&q=80', color: 'bg-rose-100 text-rose-800' },
+  { id: 'pm-3', nameAr: 'كولا التوت الأزرق 🥤', nameEn: 'Blueberry Cola', image: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=200&q=80', color: 'bg-blue-100 text-blue-800' },
+  { id: 'pm-4', nameAr: 'حيتان الجيليه الزرقاء 🐋', nameEn: 'Blue Gummy Whales', image: 'https://images.unsplash.com/photo-1575224300306-1b8da36134ec?auto=format&fit=crop&w=200&q=80', color: 'bg-cyan-100 text-cyan-800' },
+  { id: 'pm-5', nameAr: 'مارشملو الفراولة الرغوي ☁️', nameEn: 'Foam Strawberry', image: 'https://images.unsplash.com/photo-1532103058491-45398b7788c3?auto=format&fit=crop&w=200&q=80', color: 'bg-pink-100 text-pink-800' },
+  { id: 'pm-6', nameAr: 'أشرطة التفاح الحامض 🍏', nameEn: 'Sour Apple Belts', image: 'https://images.unsplash.com/photo-1600189020840-e9918c28203c?auto=format&fit=crop&w=200&q=80', color: 'bg-emerald-100 text-emerald-800' },
+  { id: 'pm-7', nameAr: 'أصابع الكرز الفوارة 🍒', nameEn: 'Fizzy Cherry Sticks', image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=200&q=80', color: 'bg-red-100 text-red-800' },
+  { id: 'pm-8', nameAr: 'حلقات البطيخ السويدية 🍉', nameEn: 'Watermelon Rings', image: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=200&q=80', color: 'bg-lime-100 text-lime-800' }
+];
+
+export const MOCK_REVIEWS: Review[] = [
+  {
+    id: 'rev-1',
+    userName: 'سارة الشهراني',
+    rating: 5,
+    date: 'منذ يومين',
+    comment: 'أفضل متجر شامل ببيشة! التغليف مرتب والمنتجات طازجة والتوصيل وصل للبيت بسرعة ممتازة!',
+    verified: true,
+    location: 'بيشة - حي الخالدية'
+  },
+  {
+    id: 'rev-2',
+    userName: 'عبدالله الغامدي',
+    rating: 5,
+    date: 'منذ 3 أيام',
+    comment: 'وصل الطلب في نفس اليوم داخل بيشة، الأغذية والمشروبات والمستلزمات جودتها ممتازة!',
+    verified: true,
+    location: 'بيشة - حي النزهة'
+  },
+  {
+    id: 'rev-3',
+    userName: 'نورة البيشي',
+    rating: 5,
+    date: 'منذ أسبوع',
+    comment: 'تنوع رائع بين المشروبات، المواد البلاستيكية، والأغذية والحلويات. التوصيل سريع وسلس.',
+    verified: true,
+    location: 'بيشة - وسط المدينة'
+  }
+];

@@ -1,0 +1,6 @@
+{
+  "name": "كاندي وورلد | Candy World SA",
+  "description": "المتجر الإلكتروني الرسمي لكاندي وورلد - الحلويات السويدية والمستوردة وصناديق المفاجآت في السعودية",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
